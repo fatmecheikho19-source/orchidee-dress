@@ -12,7 +12,7 @@ jobs:
         run: |
           set -e
           mkdir -p _extract
-          unzip -o orchidee-dress-github-pages.zip -d _extract
+          unzip -o orchidee-dress-github-exakt.zip -d _extract
           src=_extract
           if [ ! -f "$src/index.html" ]; then
             found=$(find _extract -maxdepth 4 -name index.html | head -n 1)
@@ -26,5 +26,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git status --short
-          git commit -m "Website-Dateien aus ZIP entpacken" || echo "Keine Aenderungen"
+          git commit -m "Exakte Website aus ZIP entpacken" || echo "Keine Aenderungen"
           git push
